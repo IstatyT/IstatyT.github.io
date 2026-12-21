@@ -5,16 +5,16 @@
 // link     — внешняя ссылка на скачивание
 const GAMES = [
   {
-    id: "neon-racer",
-    title: "Neon Racer",
-    emoji: "🏎️",
-    genre: "Гонки",
-    size: "1.2 ГБ",
-    rating: "4.8",
+    id: "Last Day On Earth Survival",
+    title: "Last Day",
+    emoji: "",
+    genre: "Экшен",
+    size: "1.141 ГБ",
+    rating: "4.3",
     badge: { text: "Новинка", type: "new" },
-    desc: "Аркадные гонки в неоновом городе. 40 трасс и 25 машин.",
-    full: "Neon Racer — это динамичные аркадные гонки в атмосфере неонового мегаполиса. Вам доступны 40 уникальных трасс, 25 машин с прокачкой и режим онлайн-соревнований.",
-    cover: "https://picsum.photos/seed/neonracer/640/360",
+    desc: "Чит-меню by BlackMod Team.",
+    full: "Чит-меню by BlackMod Team.",
+    cover: "",
     screenshots: [
       "https://picsum.photos/seed/neonracer1/640/360",
       "https://picsum.photos/seed/neonracer2/640/360",
