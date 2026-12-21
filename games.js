@@ -20,6 +20,6 @@ const GAMES = [
       "https://vkplay.ru/hotbox/content_files/game/2025/04/23/9de3a5b29b7342628df68cdcdc3ac032.jpg",
       "https://i.ytimg.com/vi/PP6QQ8e8lCw/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGFogZSg3MA8=&amp;rs=AOn4CLAcUKEcMeeowFh9HqSIK38Z3UtHUw"
     ],
-    link: "https://passgame.ru/last-day-on-earth-survival/?ysclid=mxwurbjuay372336712#"
+    link: "https://passgame.ru/download/?type=mod&id=2619&index=0#"
   }
 ];
