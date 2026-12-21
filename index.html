@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameHub — Каталог игр</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Game<span>Hub</span></a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="index.html">Каталог</a>
+    <a href="#">Новинки</a>
+    <a href="#">Помощь</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Каталог игр для скачивания</h1>
+  <p>Выбирай игру и скачивай бесплатно — без регистрации и SMS</p>
+</section>
+
+<div class="search-wrap">
+  <input type="text" id="search" placeholder="🔍 Поиск игры по названию...">
+</div>
+
+<main class="grid" id="gamesGrid"></main>
+
+<footer>© 2025 GameHub — все игры предоставлены для ознакомления</footer>
+
+<script src="games.js"></script>
+<script>
+  const grid = document.getElementById('gamesGrid');
+
+  function render(list) {
+    if (list.length === 0) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#8a90a8;">Игры не найдены 😕</p>';
+      return;
+    }
+
+    grid.innerHTML = list.map(g => `
+      <article class="card">
+        <div class="card-img">
+          ${g.badge ? `<span class="badge ${g.badge.type}">${g.badge.text}</span>` : ''}
+          ${g.emoji}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${g.title}</h3>
+          <div class="card-meta">
+            <span>🎮 ${g.genre}</span>
+            <span>💾 ${g.size}</span>
+            <span>⭐ ${g.rating}</span>
+          </div>
+          <p class="card-desc">${g.desc}</p>
+          <a class="btn-details" href="game.html?id=${g.id}">Подробнее</a>
+          <a class="btn-download"
+             href="${g.link}"
+             target="_blank"
+             rel="noopener noreferrer">
+             ⬇ Скачать
+          </a>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  document.getElementById('search').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim();
+    render(GAMES.filter(g => g.title.toLowerCase().includes(q)));
+  });
+
+  render(GAMES);
+</script>
+
+</body>
+</html>
