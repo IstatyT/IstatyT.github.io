@@ -5,8 +5,8 @@
 // link     — внешняя ссылка на скачивание
 const GAMES = [
   {
-    id: "Last Day On Earth Survival",
-    title: "Last Day",
+    id: "last-day-on-earth-survival",
+    title: "Last Day On Earth Survival",
     emoji: "",
     genre: "Экшен",
     size: "1.141 ГБ",
