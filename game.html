@@ -18,9 +18,7 @@
   </nav>
 </header>
 
-<main id="gamePage" class="game-page">
-  <!-- содержимое подставляется скриптом -->
-</main>
+<main id="gamePage" class="game-page"></main>
 
 <footer>© 2025 GameHub — все игры предоставлены для ознакомления</footer>
 
@@ -40,13 +38,22 @@
     `;
   } else {
     document.title = `${game.title} — GameHub`;
+
+    const shots = game.screenshots.map((src, i) => `
+      <a class="shot" href="${src}" target="_blank" rel="noopener">
+        <img src="${src}" alt="${game.title} — скриншот ${i + 1}"
+             onerror="this.style.display='none';this.parentElement.classList.add('no-img');this.parentElement.insertAdjacentHTML('beforeend','<span class=\\'emoji-fallback\\'>${game.emoji}</span>')">
+      </a>
+    `).join('');
+
     page.innerHTML = `
       <a class="back-link" href="index.html">← Назад в каталог</a>
 
       <div class="game-header">
         <div class="game-cover">
           ${game.badge ? `<span class="badge ${game.badge.type}">${game.badge.text}</span>` : ''}
-          ${game.emoji}
+          <img src="${game.cover}" alt="${game.title}"
+               onerror="this.style.display='none';this.parentElement.classList.add('no-img');this.parentElement.insertAdjacentHTML('beforeend','<span class=\\'emoji-fallback\\'>${game.emoji}</span>')">
         </div>
         <div class="game-info">
           <h1>${game.title}</h1>
@@ -66,9 +73,7 @@
       </div>
 
       <h2 class="section-title">Скриншоты</h2>
-      <div class="screenshots">
-        ${game.screenshots.map(s => `<div class="shot">${s}</div>`).join('')}
-      </div>
+      <div class="screenshots">${shots}</div>
     `;
   }
 </script>
