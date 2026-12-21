@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameHub — Страница игры</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Game<span>Hub</span></a>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="index.html">Каталог</a>
+    <a href="#">Новинки</a>
+    <a href="#">Помощь</a>
+  </nav>
+</header>
+
+<main id="gamePage" class="game-page">
+  <!-- содержимое подставляется скриптом -->
+</main>
+
+<footer>© 2025 GameHub — все игры предоставлены для ознакомления</footer>
+
+<script src="games.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const game = GAMES.find(g => g.id === id);
+  const page = document.getElementById('gamePage');
+
+  if (!game) {
+    page.innerHTML = `
+      <div class="not-found">
+        <h1>Игра не найдена 😕</h1>
+        <a class="btn-details" href="index.html">← Вернуться в каталог</a>
+      </div>
+    `;
+  } else {
+    document.title = `${game.title} — GameHub`;
+    page.innerHTML = `
+      <a class="back-link" href="index.html">← Назад в каталог</a>
+
+      <div class="game-header">
+        <div class="game-cover">
+          ${game.badge ? `<span class="badge ${game.badge.type}">${game.badge.text}</span>` : ''}
+          ${game.emoji}
+        </div>
+        <div class="game-info">
+          <h1>${game.title}</h1>
+          <div class="card-meta">
+            <span>🎮 ${game.genre}</span>
+            <span>💾 ${game.size}</span>
+            <span>⭐ ${game.rating}</span>
+          </div>
+          <p class="game-full">${game.full}</p>
+          <a class="btn-download btn-big"
+             href="${game.link}"
+             target="_blank"
+             rel="noopener noreferrer">
+             ⬇ Скачать игру
+          </a>
+        </div>
+      </div>
+
+      <h2 class="section-title">Скриншоты</h2>
+      <div class="screenshots">
+        ${game.screenshots.map(s => `<div class="shot">${s}</div>`).join('')}
+      </div>
+    `;
+  }
+</script>
+
+</body>
+</html>
