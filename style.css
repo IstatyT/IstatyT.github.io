@@ -1,0 +1,328 @@
+/* ===== СБРОС ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #0d0f1a;
+  color: #e6e8f0;
+  min-height: 100vh;
+}
+
+/* ===== ШАПКА ===== */
+header {
+  background: linear-gradient(135deg, #1a1d2e 0%, #23273d 100%);
+  border-bottom: 1px solid #2e334d;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #7c5cff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logo span { color: #00d4ff; }
+
+nav a {
+  color: #a8adc4;
+  text-decoration: none;
+  margin-left: 28px;
+  font-size: 15px;
+  transition: color .25s;
+}
+nav a:hover { color: #00d4ff; }
+
+/* ===== ЗАГОЛОВОК СТРАНИЦЫ ===== */
+.hero {
+  text-align: center;
+  padding: 50px 20px 30px;
+}
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #ffffff, #9aa4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p { color: #8a90a8; font-size: 16px; }
+
+/* ===== ПОИСК ===== */
+.search-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 25px auto 10px;
+  max-width: 520px;
+  padding: 0 20px;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 1px solid #2e334d;
+  background: #171a29;
+  color: #e6e8f0;
+  font-size: 15px;
+  outline: none;
+  transition: border .25s, box-shadow .25s;
+}
+.search-wrap input:focus {
+  border-color: #7c5cff;
+  box-shadow: 0 0 0 3px rgba(124,92,255,.25);
+}
+
+/* ===== СЕТКА ИГР ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+  padding: 35px 40px 70px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===== КАРТОЧКА ===== */
+.card {
+  background: #171a29;
+  border: 1px solid #262b42;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #7c5cff;
+  box-shadow: 0 12px 30px rgba(124,92,255,.25);
+}
+
+.card-img {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  background: linear-gradient(135deg, #23273d, #1a1d2e);
+  position: relative;
+}
+
+/* ===== БЕЙДЖИ (без «Бесплатно») ===== */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.badge.new { background: #00d4ff; color: #001a22; }
+.badge.hot { background: #ff4d6d; color: #fff; }
+
+/* ===== ТЕЛО КАРТОЧКИ ===== */
+.card-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.card-meta {
+  font-size: 12.5px;
+  color: #8a90a8;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #a8adc4;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+/* ===== КНОПКИ ===== */
+.btn-download,
+.btn-details {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: opacity .25s, transform .15s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-details {
+  background: transparent;
+  border: 1px solid #2e334d;
+  color: #a8adc4;
+  margin-bottom: 10px;
+}
+.btn-details:hover {
+  border-color: #7c5cff;
+  color: #e6e8f0;
+}
+
+.btn-download {
+  background: linear-gradient(90deg, #7c5cff, #5a3fd6);
+  color: #fff;
+}
+.btn-download:hover { opacity: .9; }
+.btn-download:active,
+.btn-details:active { transform: scale(.97); }
+
+.btn-big {
+  padding: 14px;
+  font-size: 16px;
+  max-width: 320px;
+  margin-top: 22px;
+}
+
+/* ===== СТРАНИЦА ИГРЫ ===== */
+.game-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 35px 40px 70px;
+}
+
+.back-link {
+  display: inline-block;
+  color: #8a90a8;
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 28px;
+  transition: color .25s;
+}
+.back-link:hover { color: #00d4ff; }
+
+.game-header {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.game-cover {
+  width: 320px;
+  height: 320px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 110px;
+  background: linear-gradient(135deg, #23273d, #1a1d2e);
+  border: 1px solid #2e334d;
+  position: relative;
+}
+
+.game-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.game-info h1 {
+  font-size: 34px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, #ffffff, #9aa4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.game-full {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #a8adc4;
+  margin-top: 18px;
+}
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.shot {
+  height: 140px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: linear-gradient(135deg, #23273d, #1a1d2e);
+  border: 1px solid #2e334d;
+  transition: transform .25s, border-color .25s;
+}
+.shot:hover {
+  transform: scale(1.03);
+  border-color: #7c5cff;
+}
+
+/* ===== НЕ НАЙДЕНО ===== */
+.not-found {
+  text-align: center;
+  padding: 80px 20px;
+}
+.not-found h1 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #a8adc4;
+}
+.not-found .btn-details {
+  display: inline-block;
+  padding: 12px 26px;
+}
+
+/* ===== ПОДВАЛ ===== */
+footer {
+  text-align: center;
+  padding: 26px;
+  color: #5c6178;
+  font-size: 13px;
+  border-top: 1px solid #23273d;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 700px) {
+  header { padding: 14px 20px; }
+  nav a { margin-left: 14px; font-size: 13px; }
+  .hero h1 { font-size: 28px; }
+  .grid { padding: 25px 20px 50px; }
+
+  .game-page { padding: 25px 20px 50px; }
+  .game-cover { width: 100%; height: 240px; font-size: 80px; }
+  .game-info h1 { font-size: 26px; }
+  .game-header { gap: 25px; }
+}
