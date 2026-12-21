@@ -1,0 +1,108 @@
+// ===== ДАННЫЕ ИГР (общие для каталога и страницы игры) =====
+// link — внешняя ссылка на хостинг (Google Drive, Dropbox, Mega, MediaFire и т.п.)
+const GAMES = [
+  {
+    id: "neon-racer",
+    title: "Neon Racer",
+    emoji: "🏎️",
+    genre: "Гонки",
+    size: "1.2 ГБ",
+    rating: "4.8",
+    badge: { text: "Новинка", type: "new" },
+    desc: "Аркадные гонки в неоновом городе. 40 трасс и 25 машин.",
+    full: "Neon Racer — это динамичные аркадные гонки в атмосфере неонового мегаполиса. Вам доступны 40 уникальных трасс, 25 машин с прокачкой и режим онлайн-соревнований. Управляйте автомобилем, уходите от погони и станьте лучшим гонщиком города.",
+    screenshots: ["🏎️", "🌆", "🏁"],
+    link: "https://example.com/download/neon-racer.zip"
+  },
+  {
+    id: "shadow-realms",
+    title: "Shadow Realms",
+    emoji: "⚔️",
+    genre: "RPG",
+    size: "3.5 ГБ",
+    rating: "4.9",
+    badge: { text: "Хит", type: "hot" },
+    desc: "Фэнтезийная RPG с открытым миром и глубоким сюжетом.",
+    full: "Shadow Realms — масштабная фэнтезийная RPG с открытым миром. Исследуйте десятки локаций, сражайтесь с древними монстрами, развивайте дерево навыков и принимайте решения, которые меняют сюжет.",
+    screenshots: ["⚔️", "🏰", "🐉"],
+    link: "https://example.com/download/shadow-realms.zip"
+  },
+  {
+    id: "pixel-builder",
+    title: "Pixel Builder",
+    emoji: "🧱",
+    genre: "Песочница",
+    size: "450 МБ",
+    rating: "4.6",
+    badge: null,
+    desc: "Стройте свой мир из пикселей. Мультиплеер и моды.",
+    full: "Pixel Builder — песочница, где вы строите всё что угодно из пикселей. Поддерживается мультиплеер до 8 игроков, система модов и бесконечный мир.",
+    screenshots: ["🧱", "🌳", "🏠"],
+    link: "https://example.com/download/pixel-builder.zip"
+  },
+  {
+    id: "sky-warriors",
+    title: "Sky Warriors",
+    emoji: "✈️",
+    genre: "Экшен",
+    size: "2.1 ГБ",
+    rating: "4.5",
+    badge: null,
+    desc: "Воздушные бои на реактивных истребителях.",
+    full: "Sky Warriors — воздушный экшен, где вы управляете реактивными истребителями. Реалистичная физика полёта, 30 миссий и сетевая игра на 16 игроков.",
+    screenshots: ["✈️", "☁️", "💥"],
+    link: "https://example.com/download/sky-warriors.zip"
+  },
+  {
+    id: "zombie-siege",
+    title: "Zombie Siege",
+    emoji: "🧟",
+    genre: "Шутер",
+    size: "2.8 ГБ",
+    rating: "4.7",
+    badge: { text: "Хит", type: "hot" },
+    desc: "Выживание в городе, захваченном зомби. Кооп на 4 игрока.",
+    full: "Zombie Siege — кооперативный шутер о выживании в городе, захваченном зомби. Собирайте ресурсы, стройте укрытия и отбивайтесь от волн заражённых вместе с друзьями.",
+    screenshots: ["🧟", "🏚️", "🔫"],
+    link: "https://example.com/download/zombie-siege.zip"
+  },
+  {
+    id: "puzzle-kingdom",
+    title: "Puzzle Kingdom",
+    emoji: "🧩",
+    genre: "Головоломка",
+    size: "120 МБ",
+    rating: "4.4",
+    badge: null,
+    desc: "200+ уровней логических головоломок для всей семьи.",
+    full: "Puzzle Kingdom — коллекция из 200+ логических головоломок для всей семьи. Уровни разной сложности, ежедневные задания и редактор собственных загадок.",
+    screenshots: ["🧩", "👑", "🎲"],
+    link: "https://example.com/download/puzzle-kingdom.zip"
+  },
+  {
+    id: "space-odyssey",
+    title: "Space Odyssey",
+    emoji: "🚀",
+    genre: "Симулятор",
+    size: "4.0 ГБ",
+    rating: "4.8",
+    badge: { text: "Новинка", type: "new" },
+    desc: "Исследуйте галактику, стройте корабли и колонии.",
+    full: "Space Odyssey — космический симулятор. Исследуйте десятки звёздных систем, проектируйте собственные корабли, стройте колонии и торгуйте с другими фракциями.",
+    screenshots: ["🚀", "🪐", "🌌"],
+    link: "https://example.com/download/space-odyssey.zip"
+  },
+  {
+    id: "mystery-detective",
+    title: "Mystery Detective",
+    emoji: "🕵️",
+    genre: "Квест",
+    size: "800 МБ",
+    rating: "4.6",
+    badge: null,
+    desc: "Раскройте 10 запутанных дел в детективном приключении.",
+    full: "Mystery Detective — детективное приключение, в котором вам предстоит раскрыть 10 запутанных дел. Собирайте улики, допрашивайте свидетелей и стройте собственные версии.",
+    screenshots: ["🕵️", "🔍", "🗝️"],
+    link: "https://example.com/download/mystery-detective.zip"
+  }
+];
