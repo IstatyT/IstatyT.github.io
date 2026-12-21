@@ -108,21 +108,44 @@ nav a:hover { color: #00d4ff; }
   box-shadow: 0 12px 30px rgba(124,92,255,.25);
 }
 
+/* ===== КАРТИНКА / ЗАГЛУШКА ===== */
 .card-img {
   height: 160px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #23273d, #1a1d2e);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 60px;
-  background: linear-gradient(135deg, #23273d, #1a1d2e);
-  position: relative;
 }
 
-/* ===== БЕЙДЖИ (без «Бесплатно») ===== */
+.card-img img,
+.game-cover img,
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* заглушка-эмодзи, если картинка не загрузилась */
+.emoji-fallback {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.game-cover.no-img .emoji-fallback,
+.shot.no-img .emoji-fallback {
+  font-size: 110px;
+}
+
+/* ===== БЕЙДЖИ ===== */
 .badge {
   position: absolute;
   top: 12px;
   left: 12px;
+  z-index: 2;
   font-size: 11px;
   font-weight: 700;
   padding: 4px 10px;
@@ -234,10 +257,10 @@ nav a:hover { color: #00d4ff; }
   height: 320px;
   flex-shrink: 0;
   border-radius: 20px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 110px;
   background: linear-gradient(135deg, #23273d, #1a1d2e);
   border: 1px solid #2e334d;
   position: relative;
@@ -270,20 +293,21 @@ nav a:hover { color: #00d4ff; }
 
 .screenshots {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 18px;
 }
 
 .shot {
   height: 140px;
   border-radius: 14px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48px;
   background: linear-gradient(135deg, #23273d, #1a1d2e);
   border: 1px solid #2e334d;
   transition: transform .25s, border-color .25s;
+  text-decoration: none;
 }
 .shot:hover {
   transform: scale(1.03);
@@ -322,7 +346,7 @@ footer {
   .grid { padding: 25px 20px 50px; }
 
   .game-page { padding: 25px 20px 50px; }
-  .game-cover { width: 100%; height: 240px; font-size: 80px; }
+  .game-cover { width: 100%; height: 240px; }
   .game-info h1 { font-size: 26px; }
   .game-header { gap: 25px; }
 }
