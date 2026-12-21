@@ -1,5 +1,8 @@
-// ===== ДАННЫЕ ИГР (общие для каталога и страницы игры) =====
-// link — внешняя ссылка на хостинг (Google Drive, Dropbox, Mega, MediaFire и т.п.)
+// ===== ДАННЫЕ ИГР =====
+// cover    — ссылка на обложку (внешняя)
+// screenshots — массив ссылок на скриншоты (внешние)
+// emoji    — заглушка, если картинка не загрузилась
+// link     — внешняя ссылка на скачивание
 const GAMES = [
   {
     id: "neon-racer",
@@ -10,8 +13,13 @@ const GAMES = [
     rating: "4.8",
     badge: { text: "Новинка", type: "new" },
     desc: "Аркадные гонки в неоновом городе. 40 трасс и 25 машин.",
-    full: "Neon Racer — это динамичные аркадные гонки в атмосфере неонового мегаполиса. Вам доступны 40 уникальных трасс, 25 машин с прокачкой и режим онлайн-соревнований. Управляйте автомобилем, уходите от погони и станьте лучшим гонщиком города.",
-    screenshots: ["🏎️", "🌆", "🏁"],
+    full: "Neon Racer — это динамичные аркадные гонки в атмосфере неонового мегаполиса. Вам доступны 40 уникальных трасс, 25 машин с прокачкой и режим онлайн-соревнований.",
+    cover: "https://picsum.photos/seed/neonracer/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/neonracer1/640/360",
+      "https://picsum.photos/seed/neonracer2/640/360",
+      "https://picsum.photos/seed/neonracer3/640/360"
+    ],
     link: "https://example.com/download/neon-racer.zip"
   },
   {
@@ -23,8 +31,13 @@ const GAMES = [
     rating: "4.9",
     badge: { text: "Хит", type: "hot" },
     desc: "Фэнтезийная RPG с открытым миром и глубоким сюжетом.",
-    full: "Shadow Realms — масштабная фэнтезийная RPG с открытым миром. Исследуйте десятки локаций, сражайтесь с древними монстрами, развивайте дерево навыков и принимайте решения, которые меняют сюжет.",
-    screenshots: ["⚔️", "🏰", "🐉"],
+    full: "Shadow Realms — масштабная фэнтезийная RPG с открытым миром. Исследуйте десятки локаций, сражайтесь с древними монстрами и развивайте дерево навыков.",
+    cover: "https://picsum.photos/seed/shadowrealms/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/shadowrealms1/640/360",
+      "https://picsum.photos/seed/shadowrealms2/640/360",
+      "https://picsum.photos/seed/shadowrealms3/640/360"
+    ],
     link: "https://example.com/download/shadow-realms.zip"
   },
   {
@@ -36,8 +49,13 @@ const GAMES = [
     rating: "4.6",
     badge: null,
     desc: "Стройте свой мир из пикселей. Мультиплеер и моды.",
-    full: "Pixel Builder — песочница, где вы строите всё что угодно из пикселей. Поддерживается мультиплеер до 8 игроков, система модов и бесконечный мир.",
-    screenshots: ["🧱", "🌳", "🏠"],
+    full: "Pixel Builder — песочница, где вы строите всё что угодно из пикселей. Поддерживается мультиплеер до 8 игроков и система модов.",
+    cover: "https://picsum.photos/seed/pixelbuilder/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/pixelbuilder1/640/360",
+      "https://picsum.photos/seed/pixelbuilder2/640/360",
+      "https://picsum.photos/seed/pixelbuilder3/640/360"
+    ],
     link: "https://example.com/download/pixel-builder.zip"
   },
   {
@@ -49,8 +67,13 @@ const GAMES = [
     rating: "4.5",
     badge: null,
     desc: "Воздушные бои на реактивных истребителях.",
-    full: "Sky Warriors — воздушный экшен, где вы управляете реактивными истребителями. Реалистичная физика полёта, 30 миссий и сетевая игра на 16 игроков.",
-    screenshots: ["✈️", "☁️", "💥"],
+    full: "Sky Warriors — воздушный экшен, где вы управляете реактивными истребителями. Реалистичная физика полёта и 30 миссий.",
+    cover: "https://picsum.photos/seed/skywarriors/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/skywarriors1/640/360",
+      "https://picsum.photos/seed/skywarriors2/640/360",
+      "https://picsum.photos/seed/skywarriors3/640/360"
+    ],
     link: "https://example.com/download/sky-warriors.zip"
   },
   {
@@ -62,8 +85,13 @@ const GAMES = [
     rating: "4.7",
     badge: { text: "Хит", type: "hot" },
     desc: "Выживание в городе, захваченном зомби. Кооп на 4 игрока.",
-    full: "Zombie Siege — кооперативный шутер о выживании в городе, захваченном зомби. Собирайте ресурсы, стройте укрытия и отбивайтесь от волн заражённых вместе с друзьями.",
-    screenshots: ["🧟", "🏚️", "🔫"],
+    full: "Zombie Siege — кооперативный шутер о выживании в городе, захваченном зомби. Собирайте ресурсы, стройте укрытия и отбивайтесь от волн заражённых.",
+    cover: "https://picsum.photos/seed/zombiesiege/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/zombiesiege1/640/360",
+      "https://picsum.photos/seed/zombiesiege2/640/360",
+      "https://picsum.photos/seed/zombiesiege3/640/360"
+    ],
     link: "https://example.com/download/zombie-siege.zip"
   },
   {
@@ -75,8 +103,13 @@ const GAMES = [
     rating: "4.4",
     badge: null,
     desc: "200+ уровней логических головоломок для всей семьи.",
-    full: "Puzzle Kingdom — коллекция из 200+ логических головоломок для всей семьи. Уровни разной сложности, ежедневные задания и редактор собственных загадок.",
-    screenshots: ["🧩", "👑", "🎲"],
+    full: "Puzzle Kingdom — коллекция из 200+ логических головоломок для всей семьи. Уровни разной сложности и ежедневные задания.",
+    cover: "https://picsum.photos/seed/puzzlekingdom/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/puzzlekingdom1/640/360",
+      "https://picsum.photos/seed/puzzlekingdom2/640/360",
+      "https://picsum.photos/seed/puzzlekingdom3/640/360"
+    ],
     link: "https://example.com/download/puzzle-kingdom.zip"
   },
   {
@@ -88,8 +121,13 @@ const GAMES = [
     rating: "4.8",
     badge: { text: "Новинка", type: "new" },
     desc: "Исследуйте галактику, стройте корабли и колонии.",
-    full: "Space Odyssey — космический симулятор. Исследуйте десятки звёздных систем, проектируйте собственные корабли, стройте колонии и торгуйте с другими фракциями.",
-    screenshots: ["🚀", "🪐", "🌌"],
+    full: "Space Odyssey — космический симулятор. Исследуйте звёздные системы, проектируйте корабли и стройте колонии.",
+    cover: "https://picsum.photos/seed/spaceodyssey/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/spaceodyssey1/640/360",
+      "https://picsum.photos/seed/spaceodyssey2/640/360",
+      "https://picsum.photos/seed/spaceodyssey3/640/360"
+    ],
     link: "https://example.com/download/space-odyssey.zip"
   },
   {
@@ -101,8 +139,13 @@ const GAMES = [
     rating: "4.6",
     badge: null,
     desc: "Раскройте 10 запутанных дел в детективном приключении.",
-    full: "Mystery Detective — детективное приключение, в котором вам предстоит раскрыть 10 запутанных дел. Собирайте улики, допрашивайте свидетелей и стройте собственные версии.",
-    screenshots: ["🕵️", "🔍", "🗝️"],
+    full: "Mystery Detective — детективное приключение, в котором вам предстоит раскрыть 10 запутанных дел. Собирайте улики и допрашивайте свидетелей.",
+    cover: "https://picsum.photos/seed/mysterydetective/640/360",
+    screenshots: [
+      "https://picsum.photos/seed/mysterydetective1/640/360",
+      "https://picsum.photos/seed/mysterydetective2/640/360",
+      "https://picsum.photos/seed/mysterydetective3/640/360"
+    ],
     link: "https://example.com/download/mystery-detective.zip"
   }
 ];
